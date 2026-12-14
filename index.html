@@ -28,8 +28,8 @@ const bios=new Set(['2026-12-13','2026-12-26','2027-01-09']);
 const ret=new Set(['2026-12-20','2027-01-02','2027-01-16','2027-01-20','2027-01-23','2027-01-27','2027-01-30','2027-02-02','2027-02-04','2027-02-06','2027-02-09','2027-02-11','2027-02-13','2027-02-16','2027-02-20','2027-02-23','2027-02-27','2027-03-02','2027-03-04','2027-03-06','2027-03-09','2027-03-11']);
 const acids=new Set(['2027-02-18','2027-02-25']);
 const special=new Set(['2026-12-20','2027-01-02','2027-01-16']);
-function type(d){if(bios.has(d))return'bio';if(ret.has(d))return'ret';if(acids.has(d))return'acid';if(d>='2027-03-15'){let n=Math.round((Date.UTC(...[...d.split('-').map(Number)].map((x,i)=>i===1?x-1:x))-Date.UTC(2027,2,15))/86400000)%14;if([0,2,4,7,11].includes(n))return'ret';if(n===9)return'acid'}return'rest'}
-function irritated(d){return entry(d).symptoms.some(x=>x!=='Всё спокойно')}
+function type(d){if(bios.has(d))return'bio';if(ret.has(d))return'ret';if(acids.has(d))return'acid';if(d>='2027-03-15'){let [y,m,dd]=d.split('-').map(Number);let n=Math.round((Date.UTC(y,m-1,dd)-Date.UTC(2027,2,15))/86400000)%14;if([0,2,4,7,11].includes(n))return'ret';if(n===9)return'acid'}return'rest'}
+function irritated(d){return entry(d).symptoms.some(x=>!['Всё спокойно','Воспаления'].includes(x))}
 function recovery(d){return (d>='2026-12-13'&&d<='2026-12-19')||(d>='2026-12-26'&&d<='2027-01-01')||(d>='2027-01-09'&&d<='2027-01-15')}
 function basic(d){return recovery(d)||irritated(d)}
 function allowed(d){return ['ret','acid'].includes(type(d))&&entry(d).allow&&!irritated(d)}
